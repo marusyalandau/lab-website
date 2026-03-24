@@ -1,0 +1,19 @@
+.ck.ck-editor {
+    color: #000 !important;
+}
+
+.ck-editor__editable,
+.ck-editor__editable_inline {
+    color: #000 !important;
+    background-color: #fff !important;
+    opacity: 1 !important;
+}
+
+.ck.ck-editor__editable[contenteditable="true"] p {
+    color: #000 !important;
+}
+
+.ck.ck-editor__editable .ck-placeholder {
+    color: #aaa !important;
+    opacity: 1 !important;
+}

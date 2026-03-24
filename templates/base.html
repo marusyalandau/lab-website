@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load django_browser_reload %}
+{% load static %}
+{% now "U" as ts %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Morgan Lab{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v={{ ts }}">
+    {% block extra_css %}{% endblock %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="{% static 'images/uds_logo.png' %}" alt="" class="brand-icon">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{% url 'lab_home:home' %}" class="nav-link">ABOUT US</a></li>
+                <li><a href="{% url 'lab_team:team' %}" class="nav-link">TEAM</a></li>
+                <li><a href="{% url 'lab_research:research' %}" class="nav-link">RESEARCH</a></li>
+                <li><a href="{% url 'lab_publications:publications' %}" class="nav-link">PUBLICATIONS</a></li>
+                <li><a href="{% url 'lab_contact:contact' %}" class="nav-link">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

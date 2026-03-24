@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/articles.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Publications Grid -->
+ <div class="pub-toggle">
+  <button data-view="left" class="active">RESEARCH ARTICLES</button>
+  <button data-view="right">BOOK CHAPTERS</button>
+</div>
+
+<div class="publications-container">
+
+  <!-- First Row: Column Titles -->
+  <div class="title-left">
+    <h2 class="title-text">RESEARCH ARTICLES</h2>
+  </div>
+  
+  <div class="title-right">
+    <h2 class="title-text">BOOK CHAPTERS</h2>
+  </div>
+
+  <!-- Second Row: Scrollable Content -->
+  <!-- Left Column: Journal Articles -->
+  <div class="column column-left">
+    <ul class="pub-list">
+      {% for pub in publications %}
+        <li class="pub-entry">
+          <div class="meta">
+            {{ pub.authors }}<span class="year">({{ pub.pub_date|date:"Y" }})</span>
+          </div>
+          <a href="{{ pub.doi_link }}" class="title" target="_blank" rel="noopener">
+            {{ pub.title }}
+          </a>
+          <span class="journal">{{ pub.journal_name }}</span>
+          <span class="details">{{ pub.journal_details }}</span>
+          {% if pub.image %}
+            <img src="{{ pub.image.url }}" alt="Image for {{ pub.title }}">
+          {% endif %}
+        </li>
+      {% empty %}
+        <li>No publications yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Right Column: Book Chapters -->
+<div class="column column-right">
+  <ul class="chapter-list">
+    {% for chap in chapters %}
+      <li class="chapter-entry">
+        <div class="meta">
+          {{ chap.authors }}<span class="year">({{ chap.pub_date|date:"Y" }})</span>
+        </div>
+        <a href="{{ chap.doi_link }}" class="title" target="_blank" rel="noopener">
+          {{ chap.title }}
+        </a>
+        <span class="journal">{{ chap.journal_name }}</span>
+        <span class="details">{{ chap.journal_details }}</span>
+        {% if chap.image %}
+          <img src="{{ chap.image.url }}" alt="Image for {{ chap.title }}">
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>No book chapters yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<script>
+  const container = document.querySelector('.publications-container');
+  const buttons = document.querySelectorAll('.pub-toggle button');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (btn.dataset.view === 'right') {
+        container.classList.add('show-right');
+        container.classList.remove('show-left');
+      } else {
+        container.classList.add('show-left');
+        container.classList.remove('show-right');
+      }
+    });
+  });
+</script>
+
+
+{% endblock %}

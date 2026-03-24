@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Morgan Lab - Home{% endblock %}
+
+{% block content %}
+
+<div class="hero-section">
+    <div class="hero-inner">
+      {% if hero %}
+        {% if hero.main_photo %}
+          <img src="{{ hero.main_photo.url }}" alt="homepage image" class="hero-photo">
+        {% else %}
+          <img src="{% static 'images/5.png' %}" alt="homepage image" class="hero-photo">
+        {% endif %}
+        <div class="hero-title">
+            <h1>{{ hero.title }}</h1>
+            {{ hero.description|safe }}
+        </div>
+      {% else %}
+        <img src="{% static 'images/5.png' %}" alt="homepage image" class="hero-photo">
+        <div class="hero-title">
+          <h1>Welcome to the Bruce Morgan Lab</h1>
+          <p>Our group is focused on investigating the complex interplay between cellular metabolism and redox processes.</p>
+          <p>We develop novel technologies and apply them to uncover how redox metabolism drives cellular regulation.</p>
+        </div>
+      {% endif %}
+      </div>
+    </div>
+</div>
+
+<!-- Buttons section - separate from hero -->
+<div class="hero-buttons">
+    <div class="hero-buttons-row">
+      <a href="{% url 'lab_team:team' %}" class="hero-btn">MEET OUR TEAM</a>
+      <a href="{% url 'lab_research:research' %}" class="hero-btn">VIEW RESEARCH</a>
+      <a href="{% url 'lab_publications:publications' %}" class="hero-btn">SEE PUBLICATIONS</a>
+      <a href="{% url 'lab_contact:contact' %}" class="hero-btn">CONTACT US</a>
+    </div>
+</div>
+
+<!-- NEWS -->
+<div class="content-container">
+  <h2 class="content-title">Our life and news:</h2>
+
+  <!-- Normal grid -->
+  <div class="content-section">
+    
+    <div class="news-column">
+    {% for news_item in news_left %}
+    <div class="content-card">
+      <div class="card-inner">
+        <div class="card-text">
+          <h4>
+              {% if news_item.last_date %}
+                  {{ news_item.date|date:"d.m.Y" }} - {{ news_item.last_date|date:"d.m.Y" }}
+              {% else %}
+                  {{ news_item.date|date:"d.m.Y" }}
+              {% endif %}
+          </h4>
+          <h3>{{ news_item.title }}</h3>
+          <p>{{ news_item.description|safe }}</p>
+        </div>
+        
+        {% if news_item.pictures.all %}
+          {% if news_item.pictures.all|length == 1 %}
+          <div class="single-image">
+            <img
+              src="{{ news_item.pictures.first.image.url }}" 
+              alt="{{ news_item.title }}" 
+              class="single-image"
+            >
+          </div>
+          {% endif %}
+
+          {% if news_item.pictures.all|length > 1 %}
+            <div class="card-gallery">
+              <div class="gallery-main">
+                <img
+                  src="{{ news_item.pictures.first.image.url }}" 
+                  alt="{{ news_item.title }}" 
+                  class="gallery-main-image"
+                >
+              </div>
+              <div class="gallery-controls">
+                <button class="gallery-arrow gallery-prev">←</button>
+                <div class="gallery-thumbnails">
+                  {% for picture in news_item.pictures.all %}
+                    <img 
+                      src="{{ picture.image.url }}" 
+                      alt="Thumbnail"
+                      class="gallery-thumbnail {% if forloop.first %}active{% endif %}"
+                      data-index="{{ forloop.counter0 }}"
+                    >
+                  {% endfor %}
+                </div>
+                <button class="gallery-arrow gallery-next">→</button>
+              </div>
+            </div>
+            {% endif %}
+        {% endif %}
+      </div>
+    </div>
+    {% empty %}
+    {% endfor %}
+    </div>
+
+    <div class="news-column">
+    {% for news_item in news_right %}
+    <div class="content-card">
+      <div class="card-inner">
+        <div class="card-text">
+          <h4>
+              {% if news_item.last_date %}
+                  {{ news_item.date|date:"d.m.Y" }} - {{ news_item.last_date|date:"d.m.Y" }}
+              {% else %}
+                  {{ news_item.date|date:"d.m.Y" }}
+              {% endif %}
+          </h4>
+          <h3>{{ news_item.title }}</h3>
+          <p>{{ news_item.description|safe }}</p>
+        </div>
+        
+        {% if news_item.pictures.all %}
+          {% if news_item.pictures.all|length == 1 %}
+          <div class="single-image">
+            <img 
+              src="{{ news_item.pictures.first.image.url }}" 
+              alt="{{ news_item.title }}" 
+              class="single-image"
+            >
+          </div>
+          {% endif %}
+
+          {% if news_item.pictures.all|length > 1 %}
+            <div class="card-gallery">
+              <div class="gallery-main">
+                <img 
+                  src="{{ news_item.pictures.first.image.url }}" 
+                  alt="{{ news_item.title }}" 
+                  class="gallery-main-image"
+                >
+              </div>
+              <div class="gallery-controls">
+                <button class="gallery-arrow gallery-prev">←</button>
+                <div class="gallery-thumbnails">
+                  {% for picture in news_item.pictures.all %}
+                    <img 
+                      src="{{ picture.image.url }}" 
+                      alt="Thumbnail"
+                      class="gallery-thumbnail {% if forloop.first %}active{% endif %}"
+                      data-index="{{ forloop.counter0 }}"
+                    >
+                  {% endfor %}
+                </div>
+                <button class="gallery-arrow gallery-next">→</button>
+              </div>
+            </div>
+            {% endif %}
+        {% endif %}
+      </div>
+    </div>
+    {% empty %}
+    {% endfor %}
+    </div>
+  </div>
+
+  <div class="content-section news-mobile">
+    {% for news_item in news_mobile %}
+      <div class="content-card">
+        <div class="card-inner">
+          <div class="card-text">
+            <h4>
+                {% if news_item.last_date %}
+                    {{ news_item.date|date:"d.m.Y" }} - {{ news_item.last_date|date:"d.m.Y" }}
+                {% else %}
+                    {{ news_item.date|date:"d.m.Y" }}
+                {% endif %}
+            </h4>
+            <h3>{{ news_item.title }}</h3>
+            <p>{{ news_item.description|safe }}</p>
+          </div>
+          
+          {% if news_item.pictures.all %}
+            {% if news_item.pictures.all|length == 1 %}
+            <div class="single-image">
+              <img 
+                src="{{ news_item.pictures.first.image.url }}" 
+                alt="{{ news_item.title }}" 
+                class="single-image"
+              >
+            </div>
+            {% endif %}
+
+            {% if news_item.pictures.all|length > 1 %}
+              <div class="card-gallery">
+                <div class="gallery-main">
+                  <img 
+                    src="{{ news_item.pictures.first.image.url }}" 
+                    alt="{{ news_item.title }}" 
+                    class="gallery-main-image"
+                  >
+                </div>
+                <div class="gallery-controls">
+                  <button class="gallery-arrow gallery-prev">←</button>
+                  <div class="gallery-thumbnails">
+                    {% for picture in news_item.pictures.all %}
+                      <img 
+                        src="{{ picture.image.url }}" 
+                        alt="Thumbnail"
+                        class="gallery-thumbnail {% if forloop.first %}active{% endif %}"
+                        data-index="{{ forloop.counter0 }}"
+                      >
+                    {% endfor %}
+                  </div>
+                  <button class="gallery-arrow gallery-next">→</button>
+                </div>
+              </div>
+              {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/gallery.js' %}"></script>
+{% endblock %}

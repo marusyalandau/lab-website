@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/research.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>OUR RESEARCH</h1>
+</div>
+
+<div class="research-background">
+    <div class="research-container">
+        {% for topic in research_topics %}
+        <div class="research-card">
+            <h1>{{ topic.title }}</h1>
+            <div class="card-inner">
+                {% if topic.image %}
+                <div class="card-image">
+                    <img src="{{ topic.image.url }}" alt="{{ topic.title }}">
+                </div>
+                {% endif %}
+                <div class="card-text">
+                    <p>{{ topic.description }}</p>
+                    {% if topic.lead %}
+                    <h2><strong>Lead:</strong> {{ topic.lead.name }}</h4>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No research topics available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

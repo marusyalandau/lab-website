@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/team.css' %}">
+{% endblock %}
+
+{% block title %}Our Team - Morgan Lab{% endblock %}
+{% block content %}
+
+<div class="page-section">
+    <div class="page-header-inner">
+        <div class="page-header-title">
+            {% if title %}
+                <h1>{{ title.title }}</h1>
+                {{ title.description|safe }}
+            {% else %}
+                <h1>OUR TEAM</h1>
+                <p>We are an international research group united by a passion for science.</p>
+                <p>Every week, we gather for lively lab discussions to share fresh ideas and troubleshoot experiments together.</p>
+                <p>Students are warmly invited to join our team, whether you're seeking a thesis project or hands-on trainin</p>
+            {% endif %}
+        </div>
+        {% if title.group_photo %}
+            <img src="{{ title.group_photo.url }}" alt="Group photo" class="page-header-photo">
+        {% else %}
+            <img src="{% static 'images/team_photo.jpg' %}" alt="Group photo" class="page-header-photo">
+        {% endif %}
+    </div>
+</div>
+
+
+<div class="team-buttons">
+    <div class="team-buttons-row">
+        <a href="#professor"           class="team-btn">Professor</a>
+        <a href="#core-members"        class="team-btn">Core members</a>
+        <a href="#postdocs"            class="team-btn">Postdocs</a>
+        <a href="#phd-students"        class="team-btn">PhD students</a>
+        <a href="#graduate-students"   class="team-btn">Graduate students</a>
+    </div>
+</div>
+
+
+<!-- Professor Section -->
+{% if professor %}
+<section id="professor" class="professor-section">
+    <div class="professor-inner">
+        {% if professor.professor_photo %}
+            <img src="{{ professor.professor_photo.url }}"
+                alt="Professor Morgan" class="professor-photo">
+            {% else %}
+            <img src="{% static 'images/Bruce_morgan.jpg' %}"
+                alt="Professor Morgan" class="professor-photo">
+        {% endif %}
+        <div class="professor-info">
+        <div class="professor-title">
+            <h2>{{ professor.full_name }}</h2>
+        </div>
+        <div class="professor-contact">
+            <a href="mailto:{{ professor.email }}">{{ professor.email }}</a>
+        </div>
+        <div class="professor-cv">
+            <h3>{{ professor.cv_title }}:</h3>
+            <h4>{{ professor.cv_now }}</h4>
+            {{ professor.cv_text|linebreaks }}
+        </div>              
+        </div>
+    </div>
+</section>
+
+{% else %}
+<section id="professor" class="professor-section">
+    <div class="professor-inner">
+        <img src="{% static 'images/Bruce_morgan.jpg' %}"
+            alt="Professor Morgan" class="professor-photo">
+        <div class="professor-info">
+            <div class="professor-title">
+                <h2>Professor Dr. Bruce Morgan</h2>
+            </div>
+            <div class="professor-contact">
+                <a href="mailto:bruce.morgan@uni-saarland.de">bruce.morgan@uni-saarland.de</a>
+            </div>
+            <div class="professor-cv">
+                <h3>CURRICULUM VITAE:</h3>
+                <h4>Since 2018: Professorship for biochemistry at Saarland University.</h4>
+                <p>2016–2018: Junior Professor for Cellular Biochemistry at TU Kaiserslautern;</p>
+                <p>2015–2016: Group Leader at TU Kaiserslautern;</p>
+                <p>2012–2015: Postdoc at GCRC Heidelberg with Tobias Dick;</p>
+                <p>2010–2011: Visiting scientist fellowship at GCRC Heidelberg with Tobias Dick;</p>
+                <p>2009–2009: EMBO short-term fellowship at GCRC Heidelberg with Tobias Dick;</p>
+                <p>2009–2009: Postdoc at the University of Manchester (UK) with Neil Bulleid;</p>
+                <p>2007–2009: Postdoc at the University of Manchester (UK) with Hui Lu;</p>
+                <p>2004–2007: PhD at the University of Manchester (UK) with Hui Lu;</p>
+                <p>2000–2003: BSc (Hons) Microbiology at the University of Wales, Cardiff.</p>
+            </div>              
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<div class="team-content">
+    {% if team_members.permanent_team %}
+    <section id="core-members" class="team-section">
+        <h2 class="section-title">Our core members</h2>
+        <div class="team-grid">
+            {% for member in team_members.permanent_team %}
+            <div id="member-{{ member.pk }}" class="team-member-card">
+                {% if member.photo %}
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="member-photo">
+                {% else %}
+                    <div class="member-photo-placeholder">{{ member.name|first }}</div>
+                {% endif %}
+                <div class="member-info">
+                    <h3 class="member-name">{{ member.name }}</h3>
+                    {% if member.get_role_display %}
+                    <div class="member-role">{{ member.get_role_display }}</div>
+                    {% endif %}
+                    {% if member.email %}
+
+                    <div class="member-email">
+                        <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if team_members.postdocs %}
+    <section id="postdocs" class="team-section">
+        <h2 class="section-title">Post Docs</h2>
+        <div class="team-grid">
+            {% for member in team_members.postdocs %}
+            <div id="member-{{ member.pk }}" class="team-member-card">
+                {% if member.photo %}
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="member-photo">
+                {% else %}
+                    <div class="member-photo-placeholder">{{ member.name|first }}</div>
+                {% endif %}
+                <div class="member-info">
+                    <h3 class="member-name">{{ member.name }}</h3>
+                    <p class="member-bio">{{ member.bio|linebreaksbr }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if team_members.phds %}
+    <section id="phd-students" class="team-section">
+        <h2 class="section-title">PhD students</h2>
+        <div class="team-grid">
+            {% for member in team_members.phds %}
+            <div id="member-{{ member.pk }}" class="team-member-card graduate-card">
+                {% if member.photo %}
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="member-photo">
+                {% else %}
+                    <div class="member-photo-placeholder">{{ member.name|first }}</div>
+                {% endif %}
+                <div class="member-info">
+                    <h4 class="member-name">{{ member.name }}</h4>
+                    <p class="member-bio">{{ member.bio|linebreaksbr }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if team_members.students %}
+    <section id="graduate-students" class="team-section">
+        <h2 class="section-title">Master and bachelor students</h2>
+        <div class="team-grid">
+            {% for member in team_members.students %}
+            <div id="member-{{ member.pk }}" class="team-member-card graduate-card">
+                {% if member.photo %}
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="member-photo">
+                {% else %}
+                    <div class="member-photo-placeholder">{{ member.name|first }}</div>
+                {% endif %}
+                <div class="member-info">
+                    <h4 class="member-name">{{ member.name }}</h4>
+                    <p class="member-bio">{{ member.bio|linebreaksbr }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% for r in member.researches.all %}
+        <a href="{% url 'lab_research:research' r.pk %}">{{ r.title }}</a>
+    {% endfor %}
+</div>
+{% endblock %}

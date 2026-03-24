@@ -1,0 +1,522 @@
+/* Team Page Header */
+
+/* Container */
+
+.page-section {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: 10rem;
+}
+
+.page-header-inner {
+    display: grid;
+    grid-template-columns: 26rem auto;
+    gap: 0rem;
+    align-items: stretch;
+}
+
+.page-header-photo {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin-right: 0;
+}
+
+.page-header-title {
+    color: #120450;
+    width: 100%;
+}
+
+.page-header-title h1 {
+    font-size: 2.3rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    padding-top: 1rem;
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.3rem;
+    padding-left: 0;
+    margin-left: 0;
+}
+
+.page-header-title p {
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.6;
+    padding-left: 0;
+    padding-right: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+/* Buttons row */
+.team-buttons {
+    background: white;
+}
+.team-buttons-row {
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: 10rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.team-btn {
+    display: flex;
+    height: 5rem;
+    padding: 0 0.75rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.7rem;
+    text-decoration: none;
+    color: #120450;
+    background: #ffffff;
+    transition: background 250ms cubic-bezier(0.16,1,0.3,1);
+    cursor: pointer;
+    position: relative;
+}
+.team-btn:first-child { border-left: none; }
+.team-btn:last-child  { border-right: none; }
+
+.team-btn::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 30%;
+    height: 40%;
+    width: 0.5px;
+    background: rgba(0,0,0,0.1);
+}
+
+.team-btn:first-child::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 30%;
+    height: 40%;
+    width: 0.5px;
+    background: rgba(0,0,0,0.1);
+}
+
+.team-btn:hover {
+    background: rgba(19,52,59,0.05);
+    color: #940e25;
+    height: 5rem;
+}
+
+/* Professor Section */
+.professor-section {
+    border-top: 0.125rem solid #940e25;
+    margin-top: 0rem;
+    align-items: center;
+    scroll-margin-top: 6.25rem;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: 10rem;
+}
+
+.professor-inner {
+    display: grid;
+    grid-template-columns: 1fr 47rem;
+    gap: 0;
+    background: #ffffff;
+}
+
+.professor-photo {
+    margin-top: 0; 
+    width: 100%;
+    height: 100%;
+    max-height: 25rem;
+    object-fit: cover;
+}
+
+.professor-info {
+    padding-top: 1rem;
+    padding-left: 1rem;
+}
+
+.professor-title h2 {
+    font-size: 1.7rem;
+    font-weight: 500;
+    color: #120450;
+}
+
+.professor-contact {
+    display: flex;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    padding-top: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.professor-contact .icon {
+    color: #120450;
+    margin-right: 0.625rem;
+}
+.professor-contact a {
+    color: #940e25;;
+    text-decoration: none;
+}
+.professor-contact a:hover {
+    color: #120450;
+}
+
+.professor-cv h3 {
+    padding-bottom: 0.3rem;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.05rem;
+    color:  #120450;
+}
+
+.professor-cv h4 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.005em;
+    line-height: 1.4rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #120450;
+    opacity: 0.8;
+}
+
+.professor-cv p {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.005em;
+    line-height: 1.7rem;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #120450;
+    opacity: 0.8;
+}
+
+
+/* Team content */
+.team-content {
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: 10rem;
+    padding-top: 2rem;
+    padding-bottom: 4rem 0;
+    background: white;
+}
+
+.team-section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 8rem;
+}
+
+.section-title {
+    color: #120450;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 0.1875rem solid #9E0E25;
+    padding-bottom: 0.5rem;
+    font-weight: 600;
+    padding-left: 0;
+}
+
+/* Team grid */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    justify-items: stretch;
+    align-items: start;
+}
+
+/* Team member cards */
+.team-member-card {
+    background: white;
+    border: 0.0625rem solid #e9ecef;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.team-member-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+}
+
+
+.member-photo, .member-photo-placeholder {
+    margin-left: auto;
+    margin-right: auto;
+    height: 15rem;
+    width: 100%;
+    border-radius: 0%;
+    display: block;
+    object-fit: cover;
+}
+
+
+.member-photo-placeholder {
+    background: url('../images/default_member.png') center/cover no-repeat;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 600;
+    border-bottom: rgb(190, 190, 190) solid 0.001rem;
+}
+
+.member-info {
+    align-items: center;
+    text-align: center;
+    margin: auto;
+    padding: 0.7rem 0.2rem;
+}
+
+
+.member-name {
+    color: #120450;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.member-role {
+    color: #120450;
+    margin-bottom: 0.1rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.member-email {
+    font-size: 0.7rem;
+    letter-spacing: -0.005rem;
+}
+
+.member-email .icon {
+    color: #940e25;
+    margin-right: 0.05rem;
+}
+
+.member-email a{
+    color: #120450;
+    font-weight: 400;
+}
+
+.member-email a:hover {
+    color: #940e25;
+}
+
+/* Footer */
+.footer {
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+
+/* Animation for loading */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(1.875rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.team-member-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.team-member-card:nth-child(2) { animation-delay: 0.1s; }
+.team-member-card:nth-child(3) { animation-delay: 0.2s; }
+.team-member-card:nth-child(4) { animation-delay: 0.3s; }
+.team-member-card:nth-child(4) { animation-delay: 0.3s; }
+
+
+
+
+
+
+/* =========================================
+   TEAM PAGE — MOBILE RESPONSIVE
+   ========================================= */
+@media (max-width: 1400px) {
+
+    /* GENERAL PAGE WIDTH */
+    .nav-container,
+    .page-section,
+    .team-buttons-row,
+    .professor-section,
+    .team-content {
+        width: 100%;
+        padding-inline: 8rem;
+    }
+}
+
+
+@media (max-width: 1200px) {
+
+    /* GENERAL PAGE WIDTH */
+    .nav-container,
+    .page-section,
+    .team-buttons-row,
+    .professor-section,
+    .team-content {
+        padding-inline: 4rem;
+    }
+
+    /* HEADER */
+    .page-header-inner {
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .page-header-photo {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        margin: 0;
+        order: 2;
+    }
+
+    .page-header-title {
+        order: 1;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+    }
+
+    .page-header-description p {
+        padding: 0;
+        text-align: left;
+    }
+
+    /* BUTTONS */
+    .buttons-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        font-size: 1.4rem;
+        text-align: center;
+    }
+
+    /* PROFESSOR SECTION */
+    .professor-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-inline: 0;
+        max-width: none; 
+    }
+
+    .professor-photo {
+        order: 1;
+        max-width: 53rem;
+        max-height: 45rem;
+        object-fit: cover;
+        align-self: center;
+    }
+
+    .professor-info {
+        margin-left: 0;
+        padding-top: 1rem;
+        padding-left: 0;
+    }
+
+
+  .professor-info {
+    order: 2;
+  }
+
+    .professor-title h2 {
+        font-size: 2rem;
+    }
+
+    .professor-contact {
+        font-size: 1.4rem;
+    }
+
+    .professor-cv h3 {
+        font-size: 1.5rem;
+    }
+
+    .professor-cv h4 {
+        font-size: 1.4rem;
+        line-height: 2rem;
+    }
+
+    .professor-cv p {
+        font-size: 1.4rem;
+        line-height: 2rem;
+    }
+
+    /* TEAM GRID */
+    .team-grid {
+        grid-template-columns: repeat(18rem, 1fr);
+    }
+
+    .member-photo,
+    .member-photo-placeholder {
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+  .page-header-inner,
+  .professor-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .page-header-title {
+    order: 1;
+  }
+  .page-header-title p {
+    font-size: 1.8rem;
+  }
+
+  .page-header-photo {
+    margin: auto;
+    order: 2;
+    max-width: 100%;
+    padding-bottom: 1.5rem;
+  }
+
+  .team-buttons-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .team-btn {
+    font-size: 1.7rem;
+  }
+
+  .team-btn::before,
+  .team-btn::after {
+    display: none;
+  }
+
+    .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+        justify-content: center;
+        align-items: stretch;
+    }
+
+}
