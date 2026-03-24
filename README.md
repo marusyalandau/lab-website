@@ -1,4 +1,4 @@
-# Morgan Lab Website Setup & Architecture Guide
+# Lab Website Setup & Architecture Guide
 
 ## Website Overview
 
@@ -137,7 +137,7 @@ python manage.py collectstatic
 ## Project Structure
 
 ```
-Morgan_website/
+lab-website/
 ├── manage.py
 ├── requirements.txt
 ├── db.sqlite3
